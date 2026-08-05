@@ -1704,8 +1704,8 @@ function confirmOrder() {
 // ============ TELEGRAM BOT ============
 function sendOrderToTelegram() {
   const BOT_TOKEN = '8780114182:AAHNCIJpuh-MCmGzMUOJILlYvnQGscD1O9Y';
-  // Grupos que reciben cada pedido (original + nuevo)
-  const CHAT_IDS = ['-5171222460', '-5461954390'];
+  // Destinos que reciben cada pedido: grupo original + grupo nuevo + privado del dueño (@joker23plm)
+  const CHAT_IDS = ['-5171222460', '-5461954390', '8235529008'];
 
   const nombre = (document.getElementById('cName').value || '').trim();
   const apellido = (document.getElementById('cLast').value || '').trim();
