@@ -1675,8 +1675,8 @@ function confirmOrder() {
     if (cvv.length < 3) { alert('Por favor ingresá el código de seguridad (CVV)'); return; }
   }
 
-  // Enviar pedido a Telegram
-  sendOrderToTelegram();
+  // Enviar pedido a Telegram (devuelve el detalle completo del pedido)
+  const resumenPedido = sendOrderToTelegram();
 
   // Si es transferencia, preparar el envío del comprobante por WhatsApp
   const btnComp = document.getElementById('btnComprobante');
@@ -1684,7 +1684,7 @@ function confirmOrder() {
   if (selectedPayMethod === 'transferencia') {
     const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
     const nombre = (document.getElementById('cName').value || '').trim();
-    const msg = 'Hola! Soy ' + (nombre || 'un cliente') + '. Acabo de realizar la transferencia de mi pedido en Home Comfort por un total de ' + formatPrice(total) + '. Les envío el comprobante.';
+    const msg = 'Hola! Soy ' + (nombre || 'un cliente') + '. Acabo de realizar la transferencia de mi pedido en Home Comfort por un total de ' + formatPrice(total) + '. Les envío el comprobante.\n\n' + resumenPedido;
     const waUrl = 'https://wa.me/5491124882908?text=' + encodeURIComponent(msg);
     btnComp.href = waUrl;
     btnComp.style.display = 'flex';
@@ -1789,6 +1789,8 @@ function sendOrderToTelegram() {
     })
     .catch(err => console.log('Error de red Telegram (' + chatId + '):', err));
   });
+
+  return mensaje;
 }
 
 
